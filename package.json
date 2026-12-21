@@ -1,0 +1,18 @@
+{
+  "name": "balibo-fort-website",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Website do Balibó Fort Hotel — HTML/CSS/JS puros com build local mínimo (Node, sem dependências de runtime).",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs",
+    "test": "npm run build && node scripts/test-all.mjs",
+    "screenshots": "node scripts/screenshots.mjs",
+    "test:links": "node scripts/check-links.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.49.0",
+    "sharp": "^0.35.6"
+  }
+}

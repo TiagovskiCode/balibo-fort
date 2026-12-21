@@ -1,0 +1,170 @@
+/* ---- Abertura (só existe com html.intro-on, posto pelo <head>) ---- */
+.intro { display: none; }
+.intro-on .intro { display: block; position: fixed; z-index: 80; inset: 0; overflow: hidden; background: transparent; animation: intro-stop 0s 1.6s forwards; }
+.intro.is-playing { animation: none; }
+@keyframes intro-stop { to { visibility: hidden; } } /* rede de segurança: nunca fica presa */
+.intro__scene { position: absolute; will-change: transform; }
+.intro__sky { position: absolute; inset: 0 0 34%; overflow: hidden; background: #56636c; }
+.intro__cloud { position: absolute; inset: 0; background-size: cover; background-position: 50% 100%; }
+.intro__cloud--near { opacity: .5; mix-blend-mode: soft-light; }
+.intro__flag { position: absolute; display: none; }
+.is-ready .intro__flag { display: block; }
+.intro__plate { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.intro__shade { position: absolute; inset: 0; background: var(--basalt); }
+
+/* ---- Entrada da página inicial ---- */
+.hero { position: relative; display: grid; align-items: end; min-height: clamp(34rem, 100svh, 78rem); overflow: hidden; background: var(--basalt); color: var(--lime); }
+.hero__ph, .hero__ph picture, .hero__ph img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero__ph img { object-fit: cover; object-position: 50% 78%; }
+.hero__ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(16 17 14 / .9), rgb(16 17 14 / .62) 30%, rgb(16 17 14 / 0) 62%); }
+.hero__copy { position: relative; padding-block: calc(var(--head) + 1.5rem) clamp(2rem, 4.5vw, 4.5rem); }
+.hero h1 { max-width: 12ch; }
+.hero .lead { max-width: 34ch; }
+@media (max-width: 74.99rem) { html:not(.js) .hero__copy { padding-bottom: 5.5rem; } .hero__ph img { object-position: 53% 70%; } }
+@media (max-width: 74.99rem) and (orientation: portrait) {
+  .hero__ph img { height: 76%; }
+  .hero__ph::after { background: linear-gradient(to top, var(--basalt) 24%, rgb(25 27 24 / .8) 40%, rgb(25 27 24 / 0) 60%); }
+}
+@media (max-width: 59.99rem) { .hero h1 + div { margin-top: var(--s4); } }
+@media (max-height: 30rem) { .hero { min-height: 100svh; } .hero h1 { font-size: 3rem; } .hero__copy { grid-template-columns: 1fr 1fr; align-items: end; padding-bottom: 1.5rem; } }
+
+/* ---- Atravessar o portão: a fotografia abre com a forma do portão e cresce com o scroll ---- */
+.portal { background: var(--basalt); color: var(--lime); }
+.portal__pin { display: grid; gap: var(--s6); padding: var(--band) var(--gutter); }
+.portal__ph .ph { --ratio: 5/6; clip-path: var(--gate); }
+@media (min-width: 60rem) {
+  .portal__pin { grid-template-columns: 1fr minmax(20rem, 30vw) 1fr; gap: clamp(1.5rem, 4vw, 5rem); align-items: center; max-width: 118rem; margin-inline: auto; }
+  .portal h2 { justify-self: end; max-width: 9.5ch; }
+  .portal .copy { max-width: 24rem; }
+}
+@supports (animation-timeline: view()) {
+  @media (min-width: 60rem) and (min-height: 38rem) and (prefers-reduced-motion: no-preference) {
+    .portal { height: 230svh; view-timeline: --gate block; }
+    .portal__pin { position: sticky; top: 0; height: 100svh; max-width: none; padding-block: var(--head) 0; overflow: clip; }
+    .portal h2, .portal .copy { grid-row: 1; }
+    .portal h2 { grid-column: 1; } .portal .copy { grid-column: 3; }
+    .portal__ph { position: absolute; z-index: 1; inset: 0; clip-path: polygon(35% 23%, 37.1% 23%, 37.1% 19%, 40.7% 19%, 40.7% 23%, 48.2% 23%, 48.2% 19%, 51.8% 19%, 51.8% 23%, 59.3% 23%, 59.3% 19%, 62.9% 19%, 62.9% 23%, 65% 23%, 65% 86%, 35% 86%); animation: open-gate linear both; animation-timeline: --gate; animation-range: contain 8% contain 78%; }
+    .portal__ph .ph { height: 100%; aspect-ratio: auto; clip-path: none; }
+    .portal__ph img { animation: settle linear both; animation-timeline: --gate; animation-range: contain 0% contain 80%; }
+  }
+}
+@keyframes open-gate { to { clip-path: polygon(-6% -2%, 1% -2%, 1% -14%, 14% -14%, 14% -2%, 43% -2%, 43% -14%, 57% -14%, 57% -2%, 86% -2%, 86% -14%, 99% -14%, 99% -2%, 106% -2%, 106% 102%, -6% 102%); } }
+@keyframes settle { from { scale: 1.18; } }
+
+/* ---- Fotografia e pano de parede ---- */
+.slab { display: grid; }
+.slab .ph { --ratio: 4/3; }
+.slab__copy { padding: clamp(3rem, 7vw, 7rem) var(--gutter); }
+@media (min-width: 60rem) {
+  .slab { grid-template-columns: repeat(12, 1fr); align-items: end; }
+  .slab .ph { grid-area: 1 / 4 / 2 / -1; --ratio: 16/10; max-height: 58rem; width: 100%; }
+  .slab__copy { grid-area: 1 / 1 / 2 / 7; z-index: 1; padding: clamp(3rem, 5vw, 6rem) clamp(2.5rem, 5vw, 6rem) clamp(3rem, 5vw, 6rem) var(--edge); margin-top: 12rem; }
+  .slab--right .ph { grid-area: 1 / 1 / 2 / 10; }
+  .slab--right .slab__copy { grid-area: 1 / 7 / 2 / -1; padding-inline: clamp(2.5rem, 5vw, 6rem) var(--edge); }
+}
+.full .ph { aspect-ratio: auto; height: clamp(24rem, 62vw, 92svh); }
+.over { position: relative; display: grid; align-items: end; min-height: min(100svh, 70rem); overflow: hidden; color: var(--lime); background: var(--basalt); }
+.over > .ph { position: absolute; inset: 0; aspect-ratio: auto; }
+.over > .ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(16 15 12 / .92), rgb(16 15 12 / .55) 42%, rgb(16 15 12 / .08) 78%); }
+.over > .wrap { position: relative; padding-block: 10rem clamp(3rem, 5vw, 5rem); }
+@media (max-width: 74.99rem) { html:not(.js) .over--top > .wrap { padding-bottom: 6rem; } }
+
+/* ---- Entradas das páginas interiores ---- */
+.start { padding-top: clamp(4rem, 7vw, 8.5rem); padding-bottom: clamp(2.5rem, 4vw, 4rem); }
+.walled { display: grid; background: var(--basalt); color: var(--lime); }
+.walled .ph { --ratio: 4/5; }
+.walled__copy { padding: clamp(3.5rem, 6vw, 6rem) var(--gutter); }
+@media (min-width: 60rem) {
+  .walled { grid-template-columns: 7fr 5fr; min-height: calc(100svh - var(--head)); }
+  .walled__copy { display: flex; flex-direction: column; justify-content: end; padding-top: clamp(5rem, 9vw, 10rem); padding-left: var(--edge); }
+  .walled .ph { aspect-ratio: auto; min-height: 44rem; margin-top: clamp(3rem, 6vw, 6rem); margin-right: var(--edge); }
+}
+
+/* ---- Quartos ---- */
+.pair { display: grid; gap: var(--gap); }
+@media (min-width: 48rem) { .pair { grid-template-columns: 7fr 5fr; align-items: end; } .pair--flip { grid-template-columns: 5fr 7fr; align-items: start; } }
+.inc { display: grid; gap: 0 var(--gap); }
+.inc li { padding: 1.1rem 0; font: 500 var(--t-h3)/1.1 var(--display); border-top: 1px solid color-mix(in srgb, currentColor 26%, transparent); }
+@media (min-width: 40rem) { .inc { grid-template-columns: 1fr 1fr; } }
+
+/* ---- Restaurante: madeira escura e luz de fim de tarde ---- */
+.plates { display: grid; gap: var(--gap); }
+@media (min-width: 48rem) { .plates { grid-template-columns: 5fr 4fr 3fr; align-items: end; } }
+
+/* ---- Cronologia: as datas são merlões sobre a muralha ---- */
+.wall { margin-top: clamp(3rem, 6vw, 6rem); }
+.wall li { position: relative; padding: 0 0 var(--s5) 0; }
+.wall b { display: inline-block; min-width: 7.5rem; padding: 1rem 1.1rem .8rem; background: var(--lime-worn); color: var(--ink); font: 600 2rem/1 var(--display); }
+.wall li > p { padding: 1.35rem 1.25rem 0 0; border-top: 10px solid var(--lime-worn); }
+@media (min-width: 60rem) {
+  .wall { display: grid; grid-template-columns: repeat(var(--n, 6), 1fr); }
+  .wall li { display: grid; grid-template-rows: auto 1fr; padding: 0; }
+  .wall b { justify-self: start; width: 58%; min-width: 0; padding: 1.35rem 1rem 1.1rem; font-size: clamp(1.75rem, 2.3vw, 2.75rem); }
+  .wall li > p { padding-right: clamp(1rem, 2vw, 2.25rem); font-size: 1.0625rem; }
+}
+
+/* ---- O forte visto do ar, com nomes ---- */
+.plan { position: relative; overflow: hidden; }
+.plan .ph { --ratio: 16/9; }
+.plan__names { display: none; }
+@media (min-width: 60rem) {
+  .plan__names { display: block; position: absolute; inset: 0; color: #fff; }
+  .plan__names span { position: absolute; left: var(--x); top: var(--y); padding: 0 0 var(--l) .7rem; border-left: 1.5px solid #fff; font: 500 clamp(1.25rem, 1.7vw, 2rem)/1 var(--display); text-shadow: 0 0 14px rgb(16 17 14 / .85), 0 1px 3px rgb(16 17 14 / .7); white-space: nowrap; }
+  .plan__names .flip { left: auto; right: calc(100% - var(--x)); padding: 0 .7rem var(--l) 0; border: 0; border-right: 1.5px solid #fff; }
+}
+
+/* ---- Antes e depois ---- */
+.compare__pair { display: grid; gap: var(--gap); }
+.compare figure { position: relative; }
+.compare figcaption { padding-top: .6rem; }
+.compare__range { display: none; }
+.compare.is-live .compare__pair { position: relative; gap: 0; cursor: ew-resize; touch-action: pan-y; user-select: none; }
+.compare.is-live figure { grid-area: 1 / 1; }
+.compare.is-live figure:first-child { z-index: 1; clip-path: inset(0 calc(100% - var(--at, 50%)) 0 0); }
+.compare.is-live .compare__pair::after { content: ""; position: absolute; z-index: 2; inset: 0 auto 0 var(--at, 50%); width: 3px; translate: -50% 0; background: var(--lime); }
+.compare.is-live figcaption { display: none; }
+.compare.is-live .compare__range { display: flex; align-items: center; gap: var(--s3); padding-top: var(--s3); }
+.compare__range input { flex: 1; min-width: 0; height: 2.75rem; accent-color: var(--tile); cursor: ew-resize; }
+
+/* ---- Eventos ---- */
+.fact { font: 500 clamp(3.5rem, 2rem + 8vw, 10rem)/.86 var(--display); letter-spacing: -.03em; text-wrap: balance; }
+
+/* ---- Passeios ---- */
+.trio { display: grid; gap: var(--s7) var(--gap); }
+@media (min-width: 60rem) { .trio { grid-template-columns: 5fr 4fr 3fr; } .trio > :nth-child(2) { margin-top: 7rem; } .trio > :nth-child(3) { margin-top: 14rem; } }
+.trio .copy > * + * { margin-top: var(--s3); }
+.trio .copy > .ph + * { margin-top: var(--s4); }
+
+/* ---- Tira de fotografias e galeria ---- */
+.strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--gap); }
+@media (min-width: 60rem) { .strip { grid-template-columns: 4fr 3fr 5fr; align-items: end; } }
+.mosaics h2 { margin: clamp(4rem, 7vw, 8rem) 0 clamp(1.5rem, 2.5vw, 2.5rem); }
+.mosaics h2:first-child { margin-top: 0; }
+.mosaic { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--gap) ; }
+.mosaic li { grid-column: 1 / -1; }
+.mosaic li.h { grid-column: span 1; }
+.gallery-item { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.gallery-item .ph { display: block; }
+.mosaic .tall .ph { --ratio: 4/5; }
+.mosaic .pano .ph { --ratio: 21/9; }
+.mosaic .sq .ph { --ratio: 1; }
+@media (min-width: 60rem) {
+  .mosaic { grid-template-columns: repeat(12, 1fr); align-items: end; }
+  .mosaic li, .mosaic li.h { grid-column: span 4; }
+  .mosaic li.w12 { grid-column: span 12; } .mosaic li.w8 { grid-column: span 8; } .mosaic li.w7 { grid-column: span 7; } .mosaic li.w6 { grid-column: span 6; } .mosaic li.w5 { grid-column: span 5; } .mosaic li.w3 { grid-column: span 3; }
+  .mosaic li.s2 { grid-column-start: 2; } .mosaic li.up { align-self: start; }
+}
+
+/* ---- Reservas: três portões ---- */
+.doors { display: grid; gap: var(--s7) var(--gap); }
+.doors .ph { --ratio: 1; }
+.doors li { display: flex; flex-direction: column; }
+.doors h2 { font-size: clamp(2.5rem, 2rem + 2vw, 4rem); }
+.doors .copy { flex: 1; display: flex; flex-direction: column; margin-top: var(--s4); }
+.doors .copy > * + * { margin-top: var(--s3); }
+.doors .acts { margin-top: auto; padding-top: var(--s4); flex-direction: column; align-items: stretch; text-align: center; gap: var(--s2); }
+@media (min-width: 60rem) { .doors { grid-template-columns: repeat(3, 1fr); } .doors .ph { --ratio: 5/6; } }
+
+.lost { min-height: 76svh; display: grid; align-items: end; }
+@media (max-width: 59.99rem) { .strip .last { grid-column: 1 / -1; } }
+@media (max-width: 59.99rem) { .g .ph--gate { max-width: 36rem; } }

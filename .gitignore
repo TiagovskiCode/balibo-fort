@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.claude/
+# Instalador do Claude Code - nao faz parte do site
+install.cmd
+*.log
+.DS_Store
+Thumbs.db
+.cache/
+.browsers/

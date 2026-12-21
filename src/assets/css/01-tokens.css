@@ -1,0 +1,35 @@
+/* Cores tiradas do forte: basalto e musgo da muralha, cal velha, telha, e o pôr do sol visto da rampa. */
+:root {
+  --basalt: #191b18;
+  --basalt-up: #262922;
+  --moss: #39412e;
+  --timber: #2b1912;
+  --lime: #f4f2ec;
+  --lime-worn: #dfdbd0;
+  --ink: #1d1f1b;
+  --lichen: #565a4d;
+  --mist: #c6c7bd;
+  --tile: #a8412a;
+  --tile-deep: #863020;
+  --glow: #ffc72c; /* amarelo da bandeira: só foco e página atual */
+
+  --display: "Libre Caslon Condensed", "Caslon Fallback", serif;
+  --text: "Hanken Grotesk", "Hanken Fallback", sans-serif;
+  --t-body: clamp(1.0625rem, 1rem + .2vw, 1.1875rem);
+  --t-lead: clamp(1.25rem, 1.1rem + .6vw, 1.625rem);
+  --t-h3: clamp(1.75rem, 1.5rem + 1vw, 2.375rem);
+  --t-h2: clamp(2.75rem, 1.9rem + 3.6vw, 5.5rem);
+  --t-h1: clamp(3.375rem, 1.9rem + 6vw, 8rem);
+
+  --s1: .5rem; --s2: .75rem; --s3: 1rem; --s4: 1.5rem; --s5: 2rem; --s6: 3rem; --s7: 4.5rem;
+  --band: clamp(5rem, 3rem + 8vw, 10.5rem);
+  --gutter: clamp(1.25rem, 4.4vw, 5rem);
+  --edge: max(var(--gutter), calc((100vw - 104rem) / 2 + var(--gutter))); /* margem para panos que encostam à borda do ecrã */
+  --gap: clamp(1rem, 2vw, 2.25rem);
+  --head: 4.5rem;
+
+  /* O portão real: bloco com três merlões. Serve de recorte a fotografias e de abertura. */
+  --gate: polygon(0 5%, 7% 5%, 7% 0, 19% 0, 19% 5%, 44% 5%, 44% 0, 56% 0, 56% 5%, 81% 5%, 81% 0, 93% 0, 93% 5%, 100% 5%, 100% 100%, 0 100%);
+  --out: cubic-bezier(.23, 1, .32, 1);
+  --draw: cubic-bezier(.32, .72, 0, 1);
+}
