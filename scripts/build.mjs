@@ -8,6 +8,8 @@ import { site, pages } from '../src/site.config.mjs';
 import { images } from '../src/images.mjs';
 import { buildImages, buildBrandAssets } from './images.mjs';
 
+// BUILD_PREVIEW=1 (GitHub Pages de demonstração): pede aos motores de busca que não indexem.
+const PREVIEW = process.env.BUILD_PREVIEW === "1";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'src');
 const DIST = join(ROOT, 'dist');
@@ -153,7 +155,7 @@ function build(lang) {
     const canonical = site.url + url;
     const vars = {
       lang: lang.code, title: esc(p.title), description: esc(p.description), canonical,
-      robots: p.noindex ? '<meta name="robots" content="noindex, follow">' : '',
+      robots: (p.noindex || PREVIEW) ? '<meta name="robots" content="noindex, follow">' : '',
       siteName: esc(site.name), locale: lang.locale, ogImage: site.url + site.ogImage,
       id: p.id, jsonld: jsonld(p), over: p.over ? ' class="is-over"' : '', introhead: INTRO_HEAD(p.id === 'home'),
       header, footer, bookbar, scripts, content,
@@ -162,7 +164,11 @@ function build(lang) {
     out = out.replace('{{content}}', () => content);
     const outFile = p.id === '404' ? join(DIST, '404.html') : join(DIST, lang.prefix, p.path, 'index.html');
     mkdirSync(dirname(outFile), { recursive: true });
-    writeFileSync(outFile, p.id === '404' ? out : relativize(out, outFile));
+    // A 404 é servida em qualquer profundidade, por isso fica com caminhos absolutos; no GitHub Pages o site vive
+    // numa subpasta (BASE_PATH=/balibo-fort), que tem de entrar nesses caminhos.
+    const base = (process.env.BASE_PATH ?? '').replace(/\/$/, '');
+    const abs = (h) => h.replace(/(\s(?:href|src|srcset|data-full|data-wide|data-tall|data-sky)=")\/(?!\/)/g, `$1${base}/`);
+    writeFileSync(outFile, p.id === '404' ? (base ? abs(out) : out) : relativize(out, outFile));
   }
 }
 
@@ -174,6 +180,6 @@ const today = new Date().toISOString().slice(0, 10);
 const urls = langs.flatMap((l) => pages.filter((p) => p.sitemap !== false).map((p) =>
   `  <url><loc>${site.url}${pageUrl(l, p.id)}</loc><lastmod>${today}</lastmod><priority>${p.priority.toFixed(1)}</priority></url>`));
 writeFileSync(join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
-writeFileSync(join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
+writeFileSync(join(DIST, 'robots.txt'), PREVIEW ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
 
 console.log(`Build concluído: ${pages.length} páginas × ${langs.length} idioma(s), ${Object.keys(images).length} fotografias → dist/`);
